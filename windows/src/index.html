@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STILL</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="../node_modules/jszip/dist/jszip.min.js"></script>
+  <script src="../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="./core.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">S</div><div><strong>STILL</strong><small>READING SPACE</small></div></div>
+      <button class="primary-button" id="openButton"><span>＋</span> Open documents</button>
+      <div class="side-section">
+        <div class="section-heading"><span>BLOCKS</span><button id="addBlock" class="icon-button" title="Create a block">＋</button></div>
+        <div id="blockList" class="side-list"></div>
+      </div>
+      <div class="side-section grow-section">
+        <div class="section-heading"><span id="filesHeading">FILES</span></div>
+        <div id="fileList" class="side-list"></div>
+      </div>
+      <div class="side-section recent-section">
+        <div class="section-heading"><span>RECENT</span></div>
+        <div id="recentList" class="side-list"></div>
+      </div>
+      <div class="sidebar-footer">A quiet place for every file.</div>
+    </aside>
+    <main class="main-panel">
+      <div id="welcome" class="welcome">
+        <div class="welcome-mark">⌑</div>
+        <h1>Make room to read.</h1>
+        <p>Bring PDFs, Office files, spreadsheets, and notes into one calm reading space.</p>
+        <button class="primary-button welcome-button" id="welcomeOpen">Choose documents</button>
+        <div class="format-list">PDF · DOCX · PPTX · XLSX · CSV · TXT · MD</div>
+      </div>
+      <div id="reader" class="reader hidden">
+        <div id="tabs" class="tabs"></div>
+        <header class="reader-header">
+          <div class="document-title"><h2 id="docTitle"></h2><div id="docSubtitle"></div></div>
+          <div class="reader-actions">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Find in document" autocomplete="off"></label>
+            <span id="searchCount" class="search-count"></span>
+            <button class="toolbar-button hidden" id="prevMatch" title="Previous match">↑</button>
+            <button class="toolbar-button hidden" id="nextMatch" title="Next match">↓</button>
+            <button class="toolbar-button hidden" id="powerPointButton">Open in PowerPoint</button>
+            <button class="toolbar-button hidden" id="externalButton">Edit in…</button>
+          </div>
+        </header>
+        <div id="readerContent" class="reader-content"></div>
+        <footer id="pageBar" class="page-bar hidden">
+          <button id="previousPage" class="page-arrow" aria-label="Previous page or slide">‹</button>
+          <span id="pageLabel"></span>
+          <button id="nextPage" class="page-arrow" aria-label="Next page or slide">›</button>
+          <span class="keyboard-hint">Use ← and →</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="blockDialog" class="block-dialog">
+    <form method="dialog" id="blockForm">
+      <h2 id="blockDialogTitle">New block</h2>
+      <input id="blockName" maxlength="50" placeholder="e.g. Image processing" required>
+      <div class="dialog-actions"><button value="cancel" class="toolbar-button">Cancel</button><button id="saveBlock" value="save" class="primary-button">Save</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

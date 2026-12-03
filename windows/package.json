@@ -1,0 +1,62 @@
+{
+  "name": "still-reader",
+  "version": "1.0.0",
+  "description": "A focused, local-first document reader for Windows",
+  "main": "src/main.js",
+  "author": "STILL",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "dist:dir": "electron-builder --dir --win --x64",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "marked": "^18.4.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.still.reader",
+    "productName": "STILL",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/pdfjs-dist/**/*",
+      "node_modules/jszip/**/*",
+      "node_modules/marked/**/*"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "STILL-Setup-${version}-${arch}.${ext}",
+      "icon": "assets/STILL.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "STILL",
+      "perMachine": false
+    },
+    "fileAssociations": [
+      { "ext": "pdf", "name": "PDF document", "role": "Viewer" },
+      { "ext": "docx", "name": "Word document", "role": "Viewer" },
+      { "ext": "pptx", "name": "PowerPoint presentation", "role": "Viewer" },
+      { "ext": "xlsx", "name": "Excel workbook", "role": "Viewer" },
+      { "ext": "csv", "name": "CSV document", "role": "Viewer" },
+      { "ext": "txt", "name": "Text document", "role": "Viewer" },
+      { "ext": "md", "name": "Markdown document", "role": "Viewer" },
+      { "ext": "markdown", "name": "Markdown document", "role": "Viewer" }
+    ]
+  }
+}

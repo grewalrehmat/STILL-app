@@ -1,0 +1,7 @@
+# Dependencies and generated Windows packages
+windows/node_modules/
+windows/release/
+windows/dist/
+windows/.electron-gyp/
+windows/npm-debug.log*
+windows/.DS_Store
